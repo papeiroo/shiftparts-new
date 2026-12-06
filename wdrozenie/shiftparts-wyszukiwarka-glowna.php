@@ -49,6 +49,10 @@ function mk(inp,host){
    box.hidden=!nodes.length;}};}
 function none(t){var p=document.createElement('div');p.className='sp-ac-none';p.textContent=t;return p;}
 
+/* 0) Zdanie "Wybierz marke..." od drugiej linii */
+var lead=document.querySelector('.sp-brands .sp-lead');
+if(lead){var lt=lead.textContent,lk=lt.indexOf('Wybierz mark');
+ if(lk>0){lead.textContent=lt.slice(0,lk).trim();lead.appendChild(document.createElement('br'));lead.appendChild(document.createTextNode(lt.slice(lk)));}}
 /* 1) Skrzynie: pole nad kafelkami */
 var grid=document.querySelector('.sp-brands .sp-grid');
 if(grid&&D.length){
