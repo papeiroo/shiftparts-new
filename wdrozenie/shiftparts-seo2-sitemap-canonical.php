@@ -15,11 +15,21 @@ add_filter( 'wp_sitemaps_add_provider', function ( $provider, $name ) {
 	return ( 'users' === $name ) ? false : $provider;
 }, 10, 2 );
 
-// 1) status 200 dla stron sitemapy (przed renderem sitemapy na template_redirect 10)
+// 1) sitemapy: status 200 dla istniejacych (posts, taxonomies), 404 dla nieistniejacych
+//    (po wylaczeniu users jej adres serwowal strone glowna ze statusem 200)
 add_action( 'template_redirect', function () {
-	if ( get_query_var( 'sitemap' ) ) {
-		status_header( 200 );
+	$s = get_query_var( 'sitemap' );
+	if ( ! $s || 'index' === $s ) {
+		return;
 	}
+	if ( in_array( $s, array( 'posts', 'taxonomies' ), true ) ) {
+		status_header( 200 );
+		return;
+	}
+	global $wp_query;
+	$wp_query->set_404();
+	status_header( 404 );
+	nocache_headers();
 }, 1 );
 
 // 2) canonical archiwów sklepu
