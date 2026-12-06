@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ShiftParts – projekt strony głównej</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.tile:hover{border-color:#f58220!important}
+.btn:hover{filter:brightness(1.08)}
+</style>
+</head><body>
+
+<div style="font-family:'Montserrat',system-ui,sans-serif;color:#14213a;background:#f3f5f8;width:100%">
+
+<!-- pasek zaufania -->
+<div style="background:#e9edf3;font-size:13px">
+<div style="max-width:1200px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between">
+<div style="display:flex;flex-wrap:wrap;gap:8px 28px">
+<span>Wysyłka tego samego dnia do 13:00</span><span>Gwarancja na części</span><span>Doradztwo techniczne</span><span>Zwroty 14 dni</span>
+</div>
+<div style="display:flex;gap:20px"><a href="#">+48 572 844 966</a><a href="#">sklep@shiftparts.pl</a><a href="#" style="font-weight:700;text-decoration:underline">Logowanie</a></div>
+</div>
+</div>
+
+<!-- nagłówek -->
+<div style="background:#fff">
+<div style="max-width:1200px;margin:0 auto;padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px">
+<a href="#" style="display:flex;align-items:center;gap:10px">
+<svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="#14335c" stroke-width="5" stroke-dasharray="5 3.2"/><circle cx="24" cy="24" r="10" fill="#14335c"/><circle cx="24" cy="24" r="4" fill="#f58220"/></svg>
+<span style="font-weight:800;font-size:26px;letter-spacing:.5px;color:#14335c;line-height:1">SHIFT<br><span style="font-size:13px;letter-spacing:3px;color:#f58220">PARTS</span></span>
+</a>
+<form style="flex:1 1 420px;display:flex;border:2px solid #14335c;border-radius:8px;overflow:hidden;background:#fff" onsubmit="return false">
+<label for="q" style="position:absolute;left:-9999px">Szukaj</label>
+<input id="q" placeholder="Wpisz nazwę części, kod skrzyni lub numer OE…" style="flex:1;border:0;padding:15px 16px;font:500 15px Montserrat,sans-serif;outline:0;min-width:0">
+<button type="submit" aria-label="Szukaj" style="border:0;background:#14335c;width:60px;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+</form>
+<a href="#" class="btn" style="background:#f58220;color:#fff;font-weight:700;font-size:15px;padding:15px 24px;border-radius:8px">Wybierz skrzynię biegów</a>
+<div style="display:flex;gap:22px;font-weight:600;font-size:14px;align-items:center"><a href="#">Ulubione</a><a href="#">Konto</a><a href="#" style="display:flex;gap:8px;align-items:center">Koszyk <span style="background:#f58220;color:#fff;border-radius:12px;padding:2px 9px;font-size:12px">0</span></a></div>
+</div>
+</div>
+
+<!-- menu -->
+<nav style="background:#14335c;color:#fff">
+<div style="max-width:1200px;margin:0 auto;padding:0 20px;display:flex;flex-wrap:wrap;font-weight:600;font-size:14px">
+<a href="#" style="padding:15px 16px">Wszystkie kategorie</a><a href="#" style="padding:15px 16px">Skrzynie wg marki</a><a href="#" style="padding:15px 16px">Grupy produktów</a><a href="#" style="padding:15px 16px">Oleje i płyny ATF</a><a href="#" style="padding:15px 16px">Mechatronika i sterowniki</a><a href="#" style="padding:15px 16px">Blog</a><a href="#" style="padding:15px 16px">Kontakt</a>
+<a href="#" style="padding:15px 20px;background:#f58220;margin-left:auto">% Promocje</a>
+</div>
+</nav>
+
+<!-- sekcja główna: dobór + kategorie -->
+<div style="max-width:1200px;margin:0 auto;padding:20px;display:flex;flex-wrap:wrap;gap:20px">
+<aside style="flex:1 1 320px;max-width:380px">
+<div style="background:#fff;border:1px solid #d9dfe8;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:20px;font-weight:800">Dobierz części do swojej skrzyni</h2>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#4a5872">Wybierz markę i kod skrzyni, a pokażemy pasujące części. Nie wiesz jaki masz kod? Zadzwoń, dobierzemy go razem.</p>
+<label for="m" style="font-size:13px;font-weight:600">Marka pojazdu</label>
+<select id="m" style="padding:13px;border:1px solid #c5cdda;border-radius:8px;font:500 14px Montserrat,sans-serif;background:#fff"><option>Wybierz markę</option></select>
+<label for="k" style="font-size:13px;font-weight:600">Kod skrzyni biegów</label>
+<select id="k" style="padding:13px;border:1px solid #c5cdda;border-radius:8px;font:500 14px Montserrat,sans-serif;background:#fff"><option>Np. 8HP70, 6DCT250, AW55-50</option></select>
+<a href="#" class="btn" style="background:#f58220;color:#fff;font-weight:700;text-align:center;padding:14px;border-radius:8px">Pokaż pasujące części</a>
+</div>
+<ul style="list-style:none;margin:16px 4px 0;padding:0;display:flex;flex-direction:column;gap:14px;font-size:14px;line-height:1.4">
+<li><b>Wysyłka tego samego dnia</b><br><span style="color:#4a5872">Zamówienia do 13:00, dni robocze.</span></li>
+<li><b>Gwarancja na części</b><br><span style="color:#4a5872">Sprawdzone produkty z pewnego źródła.</span></li>
+<li><b>Profesjonalne doradztwo</b><br><span style="color:#4a5872">Dobierzemy część do Twojej skrzyni.</span></li>
+<li><b>Dostawa: InPost, DPD, UPS</b><br><span style="color:#4a5872">Paczkomat od 11,90 zł.</span></li>
+</ul>
+</aside>
+
+<section style="flex:999 1 560px;min-width:0;background:#fff;border:1px solid #d9dfe8;border-radius:10px;padding:20px">
+<h2 style="margin:0 0 16px;font-size:20px;font-weight:800">Części do automatycznych skrzyń biegów</h2>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+
+<a href="#" class="tile" style="border:1px solid #e3e8ef;background:#f6f8fb;border-radius:8px;padding:18px 10px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;min-height:112px;justify-content:center">
+<svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="#14335c" stroke-width="5" stroke-dasharray="5 3.2"/><circle cx="24" cy="24" r="9" fill="none" stroke="#14335c" stroke-width="2.5"/><circle cx="24" cy="24" r="3" fill="#f58220"/></svg>
+<span style="font-weight:700;font-size:14px;line-height:1.25">AISIN WARNER</span>
+<span style="font-size:12px;color:#5b6a85">AW, TF-60SN</span>
+</a>
+
+<a href="#" class="tile" style="border:1px solid #e3e8ef;background:#f6f8fb;border-radius:8px;padding:18px 10px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;min-height:112px;justify-content:center">
+<svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="#14335c" stroke-width="5" stroke-dasharray="5 3.2"/><circle cx="24" cy="24" r="9" fill="none" stroke="#14335c" stroke-width="2.5"/><circle cx="24" cy="24" r="3" fill="#f58220"/></svg>
+<span style="font-weight:700;font-size:14px;line-height:1.25">Audi, VW, Skoda</span>
+<span style="font-size:12px;color:#5b6a85">DSG, Tiptronic</span>
+</a>
+
+<a href="#" class="tile" style="border:1px solid #e3e8ef;background:#f6f8fb;border-radius:8px;padding:18px 10px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;min-height:112px;justify-content:center">
+<svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="#14335c" stroke-width="5" stroke-dasharray="5 3.2"/><circle cx="24" cy="24" r="9" fill="none" stroke="#14335c" stroke-width="2.5"/><circle cx="24" cy="24" r="3" fill="#f58220"/></svg>
+<span style="font-weight:700;font-size:14px;line-height:1.25">Chrysler</span>
+<span style="font-size:12px;color:#5b6a85">Jeep, Dodge</span>
+</a>
+
+<a href="#" class="tile" style="border:1px solid #e3e8ef;background:#f6f8fb;border-radius:8px;padding:18px 10px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;min-height:112px;justify-content:center">
+<svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="#14335c" stroke-width="5" stroke-dasharray="5 3.2"/><circle cx="24" cy="24" r="9" fill="none" stroke="#14335c" stroke-width="2.5"/><circle cx="24" cy="24" r="3" fill="#f58220"/></svg>
+<span style="font-weight:700;font-size:14px;line-height:1.25">Ford, Mazda</span>
+<span style="font-size:12px;color:#5b6a85">Powershift, 6F</span>
+</a>
+
+<a href="#" class="tile" style="border:1px solid #e3e8ef;background:#f6f8fb;border-radius:8px;padding:18px 10px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;min-height:112px;justify-content:center">
+<svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="#14335c" stroke-width="5" stroke-dasharray="5 3.2"/><circle cx="24" cy="24" r="9" fill="none" stroke="#14335c" stroke-width="2.5"/><circle cx="24" cy="24" r="3" fill="#f58220"/></svg>
+<span style="font-weight:700;font-size:14px;line-height:1.25">GM</span>
+<span style="font-size:12px;color:#5b6a85">Opel, Chevrolet</span>
+</a>
+
+<a href="#" class="tile" style="border:1px solid #e3e8ef;background:#f6f8fb;border-radius:8px;padding:18px 10px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;min-height:112px;justify-content:center">
+<svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="#14335c" stroke-width="5" stroke-dasharray="5 3.2"/><circle cx="24" cy="24" r="9" fill="none" stroke="#14335c" stroke-width="2.5"/><circle cx="24" cy="24" r="3" fill="#f58220"/></svg>
+<span style="font-weight:700;font-size:14px;line-height:1.25">Mercedes</span>
+<span style="font-size:12px;color:#5b6a85">722.x, 7G-Tronic</span>
+</a>
+
+<a href="#" class="tile" style="border:1px solid #e3e8ef;background:#f6f8fb;border-radius:8px;padding:18px 10px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;min-height:112px;justify-content:center">
+<svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="#14335c" stroke-width="5" stroke-dasharray="5 3.2"/><circle cx="24" cy="24" r="9" fill="none" stroke="#14335c" stroke-width="2.5"/><circle cx="24" cy="24" r="3" fill="#f58220"/></svg>
+<span style="font-weight:700;font-size:14px;line-height:1.25">Nissan, Jatco</span>
+<span style="font-size:12px;color:#5b6a85">CVT, RE</span>
+</a>
+
+<a href="#" class="tile" style="border:1px solid #e3e8ef;background:#f6f8fb;border-radius:8px;padding:18px 10px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;min-height:112px;justify-content:center">
+<svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="#14335c" stroke-width="5" stroke-dasharray="5 3.2"/><circle cx="24" cy="24" r="9" fill="none" stroke="#14335c" stroke-width="2.5"/><circle cx="24" cy="24" r="3" fill="#f58220"/></svg>
+<span style="font-weight:700;font-size:14px;line-height:1.25">ZF</span>
+<span style="font-size:12px;color:#5b6a85">6HP, 8HP</span>
+</a>
+
+<a href="#" class="tile" style="border:1px solid #e3e8ef;background:#f6f8fb;border-radius:8px;padding:18px 10px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;min-height:112px;justify-content:center">
+<svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="#14335c" stroke-width="5" stroke-dasharray="5 3.2"/><circle cx="24" cy="24" r="9" fill="none" stroke="#14335c" stroke-width="2.5"/><circle cx="24" cy="24" r="3" fill="#f58220"/></svg>
+<span style="font-weight:700;font-size:14px;line-height:1.25">Hyundai, Kia</span>
+<span style="font-size:12px;color:#5b6a85">A6, A8</span>
+</a>
+
+<a href="#" class="tile" style="border:1px solid #e3e8ef;background:#f6f8fb;border-radius:8px;padding:18px 10px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;min-height:112px;justify-content:center">
+<svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="#14335c" stroke-width="5" stroke-dasharray="5 3.2"/><circle cx="24" cy="24" r="9" fill="none" stroke="#14335c" stroke-width="2.5"/><circle cx="24" cy="24" r="3" fill="#f58220"/></svg>
+<span style="font-weight:700;font-size:14px;line-height:1.25">Renault, PSA</span>
+<span style="font-size:12px;color:#5b6a85">AL4, DP0</span>
+</a>
+
+<a href="#" class="tile" style="border:1px solid #e3e8ef;background:#f6f8fb;border-radius:8px;padding:18px 10px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;min-height:112px;justify-content:center">
+<svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="#14335c" stroke-width="5" stroke-dasharray="5 3.2"/><circle cx="24" cy="24" r="9" fill="none" stroke="#14335c" stroke-width="2.5"/><circle cx="24" cy="24" r="3" fill="#f58220"/></svg>
+<span style="font-weight:700;font-size:14px;line-height:1.25">Toyota, Lexus</span>
+<span style="font-size:12px;color:#5b6a85">U, A</span>
+</a>
+
+<a href="#" class="tile" style="border:1px solid #e3e8ef;background:#f6f8fb;border-radius:8px;padding:18px 10px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;min-height:112px;justify-content:center">
+<svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="#14335c" stroke-width="5" stroke-dasharray="5 3.2"/><circle cx="24" cy="24" r="9" fill="none" stroke="#14335c" stroke-width="2.5"/><circle cx="24" cy="24" r="3" fill="#f58220"/></svg>
+<span style="font-weight:700;font-size:14px;line-height:1.25">Honda</span>
+<span style="font-size:12px;color:#5b6a85">Subaru, Mitsubishi</span>
+</a>
+
+</div>
+</section>
+</div>
+
+<!-- popularne -->
+<div style="max-width:1200px;margin:0 auto;padding:10px 20px 20px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px"><h2 style="margin:0;font-size:22px;font-weight:800">Popularne w tym tygodniu</h2><a href="#" style="font-weight:700;color:#f58220;font-size:14px">Zobacz wszystkie</a></div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+
+<div style="background:#fff;border:1px solid #d9dfe8;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="height:140px;background:#eef1f6;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#8a97ad;font-size:12px">zdjęcie produktu</div>
+<div style="font-size:14px;font-weight:600;line-height:1.4;min-height:60px">Uszczelniacz pokrywy skrzynki rozdzielczej MDKA BDKA MJBA 48x67x7,4</div>
+<div style="font-size:20px;font-weight:800;color:#14335c">35,00 zł</div>
+<a href="#" class="btn" style="background:#14335c;color:#fff;text-align:center;font-weight:700;font-size:14px;padding:12px;border-radius:8px">Dodaj do koszyka</a>
+</div>
+
+<div style="background:#fff;border:1px solid #d9dfe8;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="height:140px;background:#eef1f6;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#8a97ad;font-size:12px">zdjęcie produktu</div>
+<div style="font-size:14px;font-weight:600;line-height:1.4;min-height:60px">Sterownik komputer TCM Powershift 6DCT250 DPS6 OE Ford AE8Z-7Z369-F</div>
+<div style="font-size:20px;font-weight:800;color:#14335c">3 826,37 zł</div>
+<a href="#" class="btn" style="background:#14335c;color:#fff;text-align:center;font-weight:700;font-size:14px;padding:12px;border-radius:8px">Dodaj do koszyka</a>
+</div>
+
+<div style="background:#fff;border:1px solid #d9dfe8;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="height:140px;background:#eef1f6;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#8a97ad;font-size:12px">zdjęcie produktu</div>
+<div style="font-size:14px;font-weight:600;line-height:1.4;min-height:60px">Komplet o-ringów sprzęgła A 8HP70 8HP75, 2 szt.</div>
+<div style="font-size:20px;font-weight:800;color:#14335c">90,00 zł</div>
+<a href="#" class="btn" style="background:#14335c;color:#fff;text-align:center;font-weight:700;font-size:14px;padding:12px;border-radius:8px">Dodaj do koszyka</a>
+</div>
+
+<div style="background:#fff;border:1px solid #d9dfe8;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="height:140px;background:#eef1f6;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#8a97ad;font-size:12px">zdjęcie produktu</div>
+<div style="font-size:14px;font-weight:600;line-height:1.4;min-height:60px">Tarcza cierna 2nd 5L40E 5L50E 2WD wewnętrzna (99+) 160</div>
+<div style="font-size:20px;font-weight:800;color:#14335c">19,96 zł</div>
+<a href="#" class="btn" style="background:#14335c;color:#fff;text-align:center;font-weight:700;font-size:14px;padding:12px;border-radius:8px">Dodaj do koszyka</a>
+</div>
+
+</div>
+</div>
+
+<!-- baner doradztwa -->
+<div style="max-width:1200px;margin:0 auto;padding:0 20px 30px">
+<div style="background:#14335c;color:#fff;border-radius:10px;padding:30px 34px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+<div style="max-width:640px"><h2 style="margin:0 0 6px;font-size:24px;font-weight:800">Nie wiesz, jaka część pasuje do Twojej skrzyni?</h2><p style="margin:0;font-size:15px;line-height:1.5;color:#c9d6ea">Zadzwoń lub napisz. Profesjonalnie dobierzemy część i doradzimy najlepsze rozwiązanie.</p></div>
+<a href="#" class="btn" style="background:#f58220;color:#fff;font-weight:700;padding:15px 28px;border-radius:8px">+48 572 844 966</a>
+</div>
+</div>
+
+<!-- stopka -->
+<footer style="background:#14335c;color:#c9d6ea;font-size:14px">
+<div style="max-width:1200px;margin:0 auto;padding:32px 20px;display:flex;flex-wrap:wrap;gap:28px 60px;justify-content:space-between">
+<div><b style="color:#fff;font-size:18px">SHIFT PARTS</b><p style="margin:8px 0 0;max-width:300px;line-height:1.5">Części do automatycznych skrzyń biegów.</p></div>
+<div style="display:flex;flex-direction:column;gap:8px"><b style="color:#fff">Sklep</b><a href="#">Skrzynie wg marki</a><a href="#">Grupy produktów</a><a href="#">Blog</a></div>
+<div style="display:flex;flex-direction:column;gap:8px"><b style="color:#fff">Informacje</b><a href="#">Regulamin</a><a href="#">Polityka prywatności</a><a href="#">Dostawa i zwroty</a></div>
+<div style="display:flex;flex-direction:column;gap:8px"><b style="color:#fff">Kontakt</b><span>+48 572 844 966</span><span>+48 578 220 084</span><span>sklep@shiftparts.pl</span></div>
+</div>
+</footer>
+</div>
+</body></html>
