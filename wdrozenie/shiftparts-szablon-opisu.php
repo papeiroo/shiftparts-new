@@ -30,7 +30,8 @@ if ( ! function_exists( 'sp_opis_tekst_kategorii' ) ) {
 	}
 }
 
-add_filter( 'the_content', function ( $content ) {
+if ( ! function_exists( 'sp_opis_render' ) ) {
+function sp_opis_render( $content ) {
 	if ( ! is_singular( 'product' ) || ! in_the_loop() || ! is_main_query() ) {
 		return $content;
 	}
@@ -130,4 +131,13 @@ add_filter( 'the_content', function ( $content ) {
 	$rest = preg_replace( '/<p>\s*<strong>\s*(?:Referencja|Symbol|Producent|Typ skrzyni|Numery OE):.*?<\/p>/su', '', $rest, 1 );
 	$rest = preg_replace( '/<p>\s*<\/p>/u', '', $rest );
 	return $h . $rest;
+}
+}
+
+add_filter( 'the_content', function ( $content ) {
+	try {
+		return sp_opis_render( $content );
+	} catch ( \Throwable $e ) {
+		return $content; // w razie błędu zostaje stary opis
+	}
 }, 6 );
