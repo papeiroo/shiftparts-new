@@ -38,13 +38,15 @@ li.product-category mark.sp-sk-mark{background:#ffe3c4;color:#14335c;padding:0 2
     ul=tiles[0].parentNode;
     var box=document.createElement('div');box.className='sp-sk-box';
     box.innerHTML='<label for="sp-sk-input">Wpisz oznaczenie swojej skrzyni<small>np. kod z tabliczki na obudowie skrzyni, zaznaczymy właściwy kafelek</small></label>'+
-      '<div class="sp-sk-in"><input id="sp-sk-input" type="search" autocomplete="off" inputmode="text" placeholder="Wpisz kod skrzyni, np. B7TA" aria-describedby="sp-sk-msg"><button type="button" class="sp-sk-x" aria-label="Wyczyść">&times;</button></div>'+
+      '<div class="sp-sk-in"><input id="sp-sk-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="Wpisz kod skrzyni, np. B7TA" aria-describedby="sp-sk-msg"><button type="button" class="sp-sk-x" aria-label="Wyczyść">&times;</button></div>'+
       '<div class="sp-sk-msg" id="sp-sk-msg" role="status" aria-live="polite"></div>';
     ul.parentNode.insertBefore(box,ul);
     var inp=box.querySelector('input'),x=box.querySelector('.sp-sk-x'),msg=box.querySelector('.sp-sk-msg');
+    function textNodes(h){var a=[];(function w(n){[].forEach.call(n.childNodes,function(c){if(c.nodeType===3){a.push(c);}else if(c.nodeType===1&&!c.classList.contains('count')){w(c);}});})(h);return a;}
     var data=[].map.call(tiles,function(li){
       var h=li.querySelector('.woocommerce-loop-category__title')||li.querySelector('h2')||li.querySelector('h3');
-      return {li:li,h:h,orig:h?h.innerHTML:'',tokens:h?h.textContent.toUpperCase().split(/\s+/).filter(Boolean):[]};
+      var txt=h?textNodes(h).map(function(n){return n.nodeValue;}).join(' '):'';
+      return {li:li,h:h,orig:h?h.innerHTML:'',tokens:txt.toUpperCase().split(/\s+/).filter(Boolean)};
     });
     function norm(s){return s.toUpperCase().replace(/[^A-Z0-9]/g,'');}
     function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
@@ -58,7 +60,7 @@ li.product-category mark.sp-sk-mark{background:#ffe3c4;color:#14335c;padding:0 2
       data.forEach(function(d){
         var m=d.tokens.filter(function(t){return norm(t).indexOf(q)!==-1;});
         if(m.length){hits.push(d);d.li.classList.add('sp-sk-hit');
-          if(d.h){d.h.innerHTML=d.tokens.map(function(t){return norm(t).indexOf(q)!==-1?'<mark class="sp-sk-mark">'+esc(t)+'</mark>':esc(t);}).join(' ');}
+          if(d.h){textNodes(d.h).forEach(function(n){var parts=n.nodeValue.split(/(\s+)/);if(!parts.some(function(t){return t.trim()&&norm(t).indexOf(q)!==-1;}))return;var f=document.createDocumentFragment();parts.forEach(function(t){if(t.trim()&&norm(t).indexOf(q)!==-1){var m=document.createElement('mark');m.className='sp-sk-mark';m.textContent=t;f.appendChild(m);}else{f.appendChild(document.createTextNode(t));}});n.parentNode.replaceChild(f,n);});}
         }else{d.li.classList.add('sp-sk-dim');}
       });
       msg.style.display='block';
