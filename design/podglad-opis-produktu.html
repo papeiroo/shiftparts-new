@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podgląd szablonu opisu produktu - ShiftParts</title>
+<style>
+:root{--navy:#14335c;--orange:#f58220;--ink:#1d2733;--muted:#5b6776;--line:#dfe5ec;--bg:#f3f5f8}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+.banner{background:var(--navy);color:#fff;padding:10px 20px;font-size:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.banner b{background:var(--orange);color:#fff;border-radius:4px;padding:2px 8px;font-size:12px;letter-spacing:.04em}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
+.switch{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.switch button{border:1px solid var(--line);background:#fff;padding:9px 16px;border-radius:8px;font:inherit;font-weight:600;color:var(--navy);cursor:pointer}
+.switch button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.crumbs{font-size:13px;color:var(--muted);margin-bottom:10px}
+.prod{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;display:grid;grid-template-columns:260px 1fr;gap:26px}
+.ph{background:linear-gradient(135deg,#e9eef5,#cfd9e6);border-radius:10px;min-height:220px;display:flex;align-items:center;justify-content:center;color:#7d8ca0;font-size:13px;text-align:center;padding:10px}
+h1{margin:0 0 8px;font-size:24px;color:var(--navy);line-height:1.25}
+.sku{color:var(--muted);font-size:14px;margin-bottom:12px}
+.price{font-size:28px;font-weight:800;color:var(--navy)}
+.price small{display:block;font-size:14px;font-weight:500;color:var(--muted)}
+.btn{display:inline-block;margin-top:14px;background:var(--orange);color:#fff;font-weight:700;padding:12px 26px;border-radius:8px;text-decoration:none}
+.ship{margin-top:12px;font-size:14px;color:#1b7a43;font-weight:600}
+.tabs{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tabnav{display:flex;border-bottom:1px solid var(--line);background:#fafbfd}
+.tabnav span{padding:13px 22px;font-weight:600;color:var(--muted)}
+.tabnav span.on{color:var(--navy);border-bottom:3px solid var(--orange);background:#fff}
+.panel{padding:26px 28px}
+.panel h2{font-size:20px;color:var(--navy);margin:26px 0 10px}
+.panel h2:first-child{margin-top:0}
+.lead{font-size:16px}
+table.spec{border-collapse:collapse;width:100%;max-width:640px;margin:8px 0}
+table.spec th,table.spec td{text-align:left;padding:10px 14px;border:1px solid var(--line);font-size:15px}
+table.spec th{background:#f3f6fa;width:210px;color:var(--navy);font-weight:600}
+.tags a{display:inline-block;margin:0 8px 8px 0;padding:7px 13px;border:1px solid var(--navy);border-radius:999px;color:var(--navy);text-decoration:none;font-size:14px;font-weight:600}
+.cta{margin-top:26px;background:var(--navy);color:#fff;border-radius:12px;padding:22px 26px;display:flex;gap:22px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cta h3{margin:0 0 4px;font-size:18px}
+.cta p{margin:0;opacity:.9;font-size:15px}
+.cta .tel{font-size:20px;font-weight:800;color:#fff;white-space:nowrap}
+.cta .tel span{display:block;font-size:13px;font-weight:500;opacity:.8}
+.note{margin-top:18px;background:#fff8ee;border:1px solid #f4d9b3;border-radius:10px;padding:14px 18px;font-size:14px;color:#6b4a14}
+.hide{display:none}
+@media(max-width:760px){.prod{grid-template-columns:1fr}.panel{padding:20px 16px}}
+</style>
+</head>
+<body>
+<div class="banner"><b>PODGLĄD</b> Tak będzie wyglądać zakładka „Opis" produktu po wdrożeniu. Nic z tego nie jest jeszcze na żywej stronie.</div>
+<div class="wrap">
+  <div class="switch">
+    <button class="on" data-t="a">Przykład 1: dużo danych (filtr JF011)</button>
+    <button data-t="b">Przykład 2: mało danych (konwerter TQW-030)</button>
+  </div>
+
+  <!-- PRZYKŁAD 1 -->
+  <div id="a">
+    <div class="crumbs">Strona główna / Grupy produktów / Filtry</div>
+    <div class="prod">
+      <div class="ph">zdjęcie produktu<br>(bez zmian)</div>
+      <div>
+        <h1>Filtr oleju wewnętrzny JF011 wlot 11,00 mm kwadrat</h1>
+        <div class="sku">Nr kat.: SF332C</div>
+        <div class="price">40,00 zł <small>brutto · 32,52 zł netto</small></div>
+        <a class="btn" href="#">Dodaj do koszyka</a>
+        <div class="ship">Wysyłka w 24 godziny</div>
+      </div>
+    </div>
+    <div class="tabs">
+      <div class="tabnav"><span class="on">Opis</span><span>Informacje dodatkowe</span><span>Opinie</span></div>
+      <div class="panel">
+        <h2>Filtr oleju do skrzyni automatycznej JF011</h2>
+        <p class="lead"><b>Filtr oleju wewnętrzny JF011 wlot 11,00 mm kwadrat</b> to filtr oleju do automatycznej skrzyni biegów typu JF011. Numer katalogowy SF332C, numer OE 26572-54LR0.</p>
+
+        <h2>Dane produktu</h2>
+        <table class="spec">
+          <tr><th>Numer katalogowy</th><td>SF332C</td></tr>
+          <tr><th>Referencja</th><td>212010</td></tr>
+          <tr><th>Producent</th><td>Aftermarket</td></tr>
+          <tr><th>Typ skrzyni</th><td>JF011</td></tr>
+          <tr><th>Numery OE</th><td>26572-54LR0, 2657254LR0</td></tr>
+        </table>
+
+        <h2>Do czego służy</h2>
+        <p>Filtr oleju zatrzymuje zanieczyszczenia (opiłki, osady) krążące w oleju skrzyni biegów. Zanieczyszczony filtr ogranicza przepływ oleju, dlatego zwykle wymienia się go przy okazji wymiany oleju lub naprawy skrzyni.</p>
+
+        <h2>Inne części do tej skrzyni</h2>
+        <div class="tags"><a href="#">Wszystkie części do skrzyni JF011</a><a href="#">Filtry</a></div>
+
+        <h2>Dostawa</h2>
+        <p>Czas wysyłki: 24 godziny. Cena zawiera 23% VAT (brutto 40,00 zł, netto 32,52 zł).</p>
+
+        <div class="cta">
+          <div><h3>Nie masz pewności, czy ta część pasuje?</h3><p>Podaj kod skrzyni lub numer VIN, sprawdzimy to dla Ciebie przed zakupem.</p></div>
+          <div class="tel"><span>Zadzwoń</span>+48 572 844 966</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRZYKŁAD 2 -->
+  <div id="b" class="hide">
+    <div class="crumbs">Strona główna / Grupy produktów / Konwertery hard parts</div>
+    <div class="prod">
+      <div class="ph">zdjęcie produktu<br>(bez zmian)</div>
+      <div>
+        <h1>Konwerter sprzęgło hydrokinetyczne 35A020 TF-71SC PSA OE AISIN</h1>
+        <div class="sku">Nr kat.: TQW-030</div>
+        <div class="price">2 129,28 zł <small>brutto · 1 731,12 zł netto</small></div>
+        <a class="btn" href="#">Dodaj do koszyka</a>
+        <div class="ship">Wysyłka w 24 godziny</div>
+      </div>
+    </div>
+    <div class="tabs">
+      <div class="tabnav"><span class="on">Opis</span><span>Informacje dodatkowe</span><span>Opinie</span></div>
+      <div class="panel">
+        <h2>Konwerter momentu obrotowego do skrzyni automatycznej</h2>
+        <p class="lead"><b>Konwerter sprzęgło hydrokinetyczne 35A020 TF-71SC PSA OE AISIN</b> to konwerter momentu obrotowego do automatycznej skrzyni biegów. Numer katalogowy TQW-030.</p>
+
+        <h2>Dane produktu</h2>
+        <table class="spec">
+          <tr><th>Numer katalogowy</th><td>TQW-030</td></tr>
+        </table>
+
+        <h2>Do czego służy</h2>
+        <p>Konwerter momentu obrotowego przenosi napęd z silnika na skrzynię automatyczną. Jego wymiana jest zwykle częścią regeneracji lub naprawy skrzyni.</p>
+
+        <h2>Dostawa</h2>
+        <p>Czas wysyłki: 24 godziny. Cena zawiera 23% VAT (brutto 2 129,28 zł, netto 1 731,12 zł).</p>
+
+        <div class="cta">
+          <div><h3>Nie masz pewności, czy ta część pasuje?</h3><p>Podaj kod skrzyni lub numer VIN, sprawdzimy to dla Ciebie przed zakupem.</p></div>
+          <div class="tel"><span>Zadzwoń</span>+48 572 844 966</div>
+        </div>
+        <div class="note"><b>Uwaga dla właściciela (nie będzie na stronie):</b> ten produkt nie ma w bazie typu skrzyni ani numerów OE, więc szablon pokazuje mniej bloków. Uzupełnienie tych danych daje najwięcej.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+document.querySelectorAll('.switch button').forEach(function(b){b.onclick=function(){
+ document.querySelectorAll('.switch button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+ document.getElementById('a').classList.toggle('hide',b.dataset.t!=='a');
+ document.getElementById('b').classList.toggle('hide',b.dataset.t!=='b');};});
+</script>
+</body>
+</html>
