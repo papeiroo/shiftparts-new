@@ -207,7 +207,7 @@ add_filter( 'woocommerce_short_description', function ( $sd ) {
 		$netto   = $brutto / 1.23;
 		$wysylka = preg_match( '/Czas wysy[łl]ki:\s*([^<|]+)/u', $sd, $m ) ? trim( $m[1] ) : '';
 		$nr      = preg_match( '/Nr kat:\s*([^|<]+?)\s*(?:\||<|$)/u', $sd, $m2 ) ? trim( $m2[1] ) : $product->get_sku();
-		$o       = '<div class="sp-kupno"><p class="sp-netto">Cena netto: ' . number_format( $netto, 2, ',', ' ' ) . ' zł · cena zawiera 23% VAT</p>';
+		$o       = '<div class="sp-kupno"><p class="sp-netto">Cena netto: ' . number_format( $netto, 2, ',', ' ' ) . ' zł</p>';
 		if ( $wysylka ) {
 			$o .= '<p class="sp-wysylka"><span aria-hidden="true">✓</span> Czas wysyłki: ' . esc_html( $wysylka ) . '</p>';
 		}
@@ -230,7 +230,7 @@ add_action( 'wp_head', function () {
 	if ( ! function_exists( 'is_product' ) || ! is_product() ) {
 		return;
 	}
-	echo '<style id="sp-karta-porzadek">body.single-product .summary .product_meta .posted_in{display:none}body.single-product .sp-kupno p{margin:0 0 6px;font-size:14px;line-height:1.5;color:#4a5563}body.single-product .sp-kupno .sp-wysylka{color:#1a7f37;font-weight:600}body.single-product .sp-kupno .sp-nr{font-size:13px;color:#6b7684}</style>';
+	echo '<style id="sp-karta-porzadek">body.single-product .summary .product_meta .posted_in{display:none}body.single-product .summary p.price::after{content:" brutto";font-size:14px;font-weight:500;color:#6b7684;margin-left:6px}body.single-product .sp-kupno p{margin:0 0 6px;font-size:14px;line-height:1.5;color:#4a5563}body.single-product .sp-kupno .sp-wysylka{color:#1a7f37;font-weight:600}body.single-product .sp-kupno .sp-nr{font-size:13px;color:#6b7684}</style>';
 }, 100 );
 
 // ---------- polskie napisy ----------
