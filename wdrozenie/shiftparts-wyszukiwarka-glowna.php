@@ -101,7 +101,7 @@ if(pi){
      var s=document.createElement('span');s.textContent=dec(p.name);d.appendChild(s);
      var sm=document.createElement('small');
      var pr=dec(p.price_html||'').replace(/\s+/g,' ').trim();
-     sm.textContent=(pr?pr+' brutto':'')+(p.sku?(pr?' · ':'')+'nr '+p.sku:'');d.appendChild(sm);
+     sm.textContent=pr?pr+' brutto':'';d.appendChild(sm);
      a.appendChild(d);return a;});
     var all=document.createElement('a');all.className='sp-all';all.href='/?s='+encodeURIComponent(q)+'&post_type=product';all.textContent='Pokaż wszystkie wyniki dla „'+q+'” →';
     nodes.push(all);P.show(nodes);})
