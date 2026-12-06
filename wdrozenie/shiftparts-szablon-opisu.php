@@ -134,6 +134,8 @@ function sp_opis_render( $content ) {
 	}
 	$rest = preg_replace( '/<p>\s*<strong>\s*(?:Referencja|Symbol|Numer katalogowy|Producent|Typ skrzyni|Numery OE):.*?<\/p>/su', '', $rest, 1 );
 	$rest = preg_replace( '/<p>\s*<\/p>/u', '', $rest );
+	// pusta otoczka nie ma juz tekstu: usun mikrodane itemprop (opis idzie z JSON-LD)
+	$rest = str_replace( ' itemprop="description"', '', $rest );
 	return $h . $rest;
 }
 }
@@ -145,3 +147,34 @@ add_filter( 'the_content', function ( $content ) {
 		return $content; // w razie błędu zostaje stary opis
 	}
 }, 6 );
+
+// Dane strukturalne (JSON-LD Product): czysty opis, mpn i marka z danych dostawcy.
+add_filter( 'woocommerce_structured_data_product', function ( $markup, $product ) {
+	try {
+		$raw  = (string) $product->get_description();
+		$text = html_entity_decode( wp_strip_all_tags( str_ireplace( array( '<br />', '<br>', '<br/>', '</p>' ), "\n", $raw ) ), ENT_QUOTES, 'UTF-8' );
+		$f    = array();
+		foreach ( array( 'Symbol', 'Numer katalogowy', 'Producent', 'Typ skrzyni' ) as $label ) {
+			if ( preg_match( '/' . preg_quote( $label, '/' ) . ':\s*([^\n]+)/u', $text, $m ) ) {
+				$f[ $label ] = trim( $m[1] );
+			}
+		}
+		$nr   = isset( $f['Symbol'] ) ? $f['Symbol'] : ( isset( $f['Numer katalogowy'] ) ? $f['Numer katalogowy'] : '' );
+		$typ  = isset( $f['Typ skrzyni'] ) ? $f['Typ skrzyni'] : '';
+		$desc = $product->get_name() . ' to część do automatycznej skrzyni biegów' . ( $typ ? ' typu ' . $typ : '' ) . '.';
+		if ( $nr ) {
+			$desc .= ' Numer katalogowy ' . $nr . '.';
+		}
+		$desc .= ' Wysyłka w 24 godziny, gwarancja na części.';
+		$markup['description'] = $desc;
+		if ( $nr ) {
+			$markup['mpn'] = $nr;
+		}
+		if ( ! empty( $f['Producent'] ) && ! preg_match( '/aftermarket|^n\/?a$|^brak/i', $f['Producent'] ) ) {
+			$markup['brand'] = array( '@type' => 'Brand', 'name' => $f['Producent'] );
+		}
+	} catch ( \Throwable $e ) {
+		return $markup;
+	}
+	return $markup;
+}, 20, 2 );
