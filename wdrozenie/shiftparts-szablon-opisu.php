@@ -173,6 +173,33 @@ add_filter( 'woocommerce_structured_data_product', function ( $markup, $product 
 		if ( ! empty( $f['Producent'] ) && ! preg_match( '/aftermarket|^n\/?a$|^brak/i', $f['Producent'] ) ) {
 			$markup['brand'] = array( '@type' => 'Brand', 'name' => $f['Producent'] );
 		}
+		// zwroty i dostawa wg stron /zwroty-i-reklamacje/ oraz /dostawa-i-platnosc/ (stawki dostawy zmienne, wiec bez shippingRate)
+		if ( ! empty( $markup['offers'] ) && is_array( $markup['offers'] ) ) {
+			$zwrot = array(
+				'@type'                   => 'MerchantReturnPolicy',
+				'applicableCountry'       => 'PL',
+				'returnPolicyCategory'    => 'https://schema.org/MerchantReturnFiniteReturnWindow',
+				'merchantReturnDays'      => 14,
+				'returnMethod'            => 'https://schema.org/ReturnByMail',
+				'returnFees'              => 'https://schema.org/ReturnFeesCustomerResponsibility',
+				'merchantReturnLink'      => home_url( '/zwroty-i-reklamacje/' ),
+			);
+			$dostawa = array(
+				'@type'               => 'OfferShippingDetails',
+				'shippingDestination' => array( '@type' => 'DefinedRegion', 'addressCountry' => 'PL' ),
+				'deliveryTime'        => array(
+					'@type'        => 'ShippingDeliveryTime',
+					'handlingTime' => array( '@type' => 'QuantitativeValue', 'minValue' => 0, 'maxValue' => 1, 'unitCode' => 'DAY' ),
+					'transitTime'  => array( '@type' => 'QuantitativeValue', 'minValue' => 1, 'maxValue' => 2, 'unitCode' => 'DAY' ),
+				),
+			);
+			foreach ( $markup['offers'] as $k => $offer ) {
+				if ( is_array( $offer ) ) {
+					$markup['offers'][ $k ]['hasMerchantReturnPolicy'] = $zwrot;
+					$markup['offers'][ $k ]['shippingDetails']         = $dostawa;
+				}
+			}
+		}
 	} catch ( \Throwable $e ) {
 		return $markup;
 	}
