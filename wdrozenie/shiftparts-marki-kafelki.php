@@ -18,7 +18,10 @@ add_filter( 'get_term_metadata', function ( $value, $term_id, $meta_key, $single
 		if ( '' !== $raw && null !== $raw ) {
 			return $value;
 		}
-		if ( ! get_term_children( (int) $term_id, 'product_cat' ) ) {
+		// bezposrednie zapytanie: cache get_term_children (product_cat_children) bywa nieaktualny dla nowszych kategorii
+		global $wpdb;
+		$n = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->term_taxonomy} WHERE taxonomy = 'product_cat' AND parent = %d", (int) $term_id ) );
+		if ( $n < 1 ) {
 			return $value;
 		}
 		return $single ? 'subcategories' : array( 'subcategories' );
