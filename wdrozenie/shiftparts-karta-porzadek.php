@@ -66,7 +66,7 @@ if ( ! function_exists( 'sp2_typ_czesci' ) ) {
 			'lozyska'               => array( 'Łożyska', $r[2][2] ),
 			'uszczelki'             => array( 'Uszczelki', $r[13][2] ),
 			'uszczelniacze'         => array( 'Uszczelniacze', $r[14][2] ),
-			'sterowniki-hydrauliczne' => array( 'Sterownik', $r[20][2] ),
+			'sterowniki-hydrauliczne' => array( 'Sterownik', $r[21][2] ),
 		);
 		foreach ( $cat_slugs as $s ) {
 			if ( isset( $m[ $s ] ) ) {
