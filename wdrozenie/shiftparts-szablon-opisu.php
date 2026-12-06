@@ -35,7 +35,7 @@ function sp_opis_render( $content ) {
 	if ( ! is_singular( 'product' ) || ! in_the_loop() || ! is_main_query() ) {
 		return $content;
 	}
-	if ( false === strpos( $content, 'Oferujemy Państwu' ) || false !== strpos( $content, 'sp-opis' ) ) {
+	if ( false === strpos( $content, 'Oferujemy' ) || false !== strpos( $content, 'sp-opis' ) ) {
 		return $content;
 	}
 	$product = function_exists( 'wc_get_product' ) ? wc_get_product( get_the_ID() ) : null;
@@ -46,12 +46,12 @@ function sp_opis_render( $content ) {
 	// pola z opisu dostawcy
 	$text = html_entity_decode( wp_strip_all_tags( str_ireplace( array( '<br />', '<br>', '<br/>', '</p>' ), "\n", $content ) ), ENT_QUOTES, 'UTF-8' );
 	$f    = array();
-	foreach ( array( 'Referencja', 'Symbol', 'Producent', 'Typ skrzyni', 'Numery OE' ) as $label ) {
+	foreach ( array( 'Referencja', 'Symbol', 'Numer katalogowy', 'Producent', 'Typ skrzyni', 'Numery OE' ) as $label ) {
 		if ( preg_match( '/' . preg_quote( $label, '/' ) . ':\s*([^\n]+)/u', $text, $m ) ) {
 			$f[ $label ] = trim( $m[1] );
 		}
 	}
-	$nr = isset( $f['Symbol'] ) ? $f['Symbol'] : $product->get_sku();
+	$nr = isset( $f['Symbol'] ) ? $f['Symbol'] : ( isset( $f['Numer katalogowy'] ) ? $f['Numer katalogowy'] : $product->get_sku() );
 	if ( ! $nr && ! $f ) {
 		return $content;
 	}
@@ -127,8 +127,12 @@ function sp_opis_render( $content ) {
 	$h .= '</div>';
 
 	// zostaw resztę treści (np. przycisk listy życzeń), usuń tylko stary blok od dostawcy
-	$rest = preg_replace( '/<p>\s*Oferujemy Państwu.*?<\/p>/su', '', $content, 1 );
-	$rest = preg_replace( '/<p>\s*<strong>\s*(?:Referencja|Symbol|Producent|Typ skrzyni|Numery OE):.*?<\/p>/su', '', $rest, 1 );
+	// opisy w kontenerze FormatEdytor: usun cala jego zawartosc (zostaje otoczka)
+	$rest = preg_replace( '/(<div class="FormatEdytor">).*?(<\/div>)/su', '$1$2', $content, 1, $n_fe );
+	if ( ! $n_fe ) {
+		$rest = preg_replace( '/<p>\s*Oferujemy.*?<\/p>/su', '', $content, 1 );
+	}
+	$rest = preg_replace( '/<p>\s*<strong>\s*(?:Referencja|Symbol|Numer katalogowy|Producent|Typ skrzyni|Numery OE):.*?<\/p>/su', '', $rest, 1 );
 	$rest = preg_replace( '/<p>\s*<\/p>/u', '', $rest );
 	return $h . $rest;
 }
