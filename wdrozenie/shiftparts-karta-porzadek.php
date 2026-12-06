@@ -40,6 +40,11 @@ if ( ! function_exists( 'sp2_typ_czesci' ) ) {
 			array( '/^uszczelk/u', 'Uszczelki', 'Uszczelki uszczelniają połączenia obudowy, miski olejowej i pokryw skrzyni. Wymienia się je zwykle podczas naprawy skrzyni lub wymiany filtra.' ),
 			array( '/^(uszczelniacz|o-ring|oring)/u', 'Uszczelniacze', 'Uszczelniacze zapobiegają wyciekom oleju i spadkowi ciśnienia w układzie hydraulicznym skrzyni. Wymienia się je zwykle podczas naprawy lub regeneracji skrzyni.' ),
 			array( '/^olej/u', 'Olej', 'Olej do skrzyni automatycznej smaruje, chłodzi i przenosi ciśnienie hydrauliczne. Wymagana specyfikacja oleju zależy od skrzyni.' ),
+			array( '/^(elektrozaw|blok elektrozaw)/u', 'Elektrozawór', 'Elektrozawory sterują przepływem oleju w układzie hydraulicznym skrzyni i odpowiadają za zmianę biegów oraz ciśnienie. Uszkodzony elektrozawór objawia się zwykle szarpaniem, opóźnioną zmianą biegów lub trybem awaryjnym.' ),
+			array( '/^pomp/u', 'Pompa oleju', 'Pompa oleju wytwarza ciśnienie w układzie hydraulicznym skrzyni automatycznej. Spadek ciśnienia i hałas pompy to częste powody jej wymiany podczas naprawy lub regeneracji skrzyni.' ),
+			array( '/^(koło|kolo)\s+(dwumas|zamach)/u', 'Koło dwumasowe', 'Koło dwumasowe tłumi drgania przenoszone z silnika na skrzynię biegów.' ),
+			array( '/^kosz/u', 'Kosz sprzęgła', 'Kosz sprzęgła utrzymuje pakiet tarcz sprzęgłowych i przenosi moment obrotowy w skrzyni. Wymienia się go, gdy jest uszkodzony lub zużyty, zwykle podczas regeneracji skrzyni.' ),
+			array( '/^(automatyczna skrzynia|skrzynia automat)/u', 'Skrzynia automatyczna', 'Kompletna skrzynia biegów. Przed zakupem podaj kod skrzyni lub numer VIN, sprawdzimy zgodność z Twoim autem.' ),
 			array( '/^(sterownik|mechatronik)/u', 'Sterownik', 'Sterownik hydrauliczny kieruje olej do poszczególnych sprzęgieł i zmienia biegi w skrzyni. Jego usterki objawiają się zwykle szarpaniem lub opóźnioną zmianą biegów.' ),
 		);
 		foreach ( $r as $row ) {
@@ -61,7 +66,7 @@ if ( ! function_exists( 'sp2_typ_czesci' ) ) {
 			'lozyska'               => array( 'Łożyska', $r[2][2] ),
 			'uszczelki'             => array( 'Uszczelki', $r[13][2] ),
 			'uszczelniacze'         => array( 'Uszczelniacze', $r[14][2] ),
-			'sterowniki-hydrauliczne' => array( 'Sterownik', $r[16][2] ),
+			'sterowniki-hydrauliczne' => array( 'Sterownik', $r[20][2] ),
 		);
 		foreach ( $cat_slugs as $s ) {
 			if ( isset( $m[ $s ] ) ) {
